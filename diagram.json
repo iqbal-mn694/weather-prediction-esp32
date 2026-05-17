@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "author": "Anonymous",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-s3-devkitc-1",
+      "id": "esp32",
+      "top": -192.18,
+      "left": 100.57,
+      "attrs": {}
+    },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -134.1, "left": 301.8, "attrs": {} },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": -368,
+      "left": 236,
+      "attrs": { "pins": "i2c" }
+    },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": -241.3, "left": -48.2, "attrs": {} }
+  ],
+  "connections": [
+    [ "pot1:VCC", "esp32:3V3.1", "red", [ "v0" ] ],
+    [ "pot1:GND", "esp32:GND.1", "black", [ "v163.2" ] ],
+    [ "lcd1:VCC", "esp32:5V", "red", [ "h-182.4", "v355.3" ] ],
+    [ "lcd1:GND", "esp32:GND.2", "black", [ "h0" ] ],
+    [ "dht1:GND", "esp32:GND.4", "black", [ "v0" ] ],
+    [ "pot1:SIG", "esp32:15", "green", [ "v0" ] ],
+    [ "lcd1:SDA", "esp32:1", "green", [ "h-28.8", "v182.6" ] ],
+    [ "lcd1:SCL", "esp32:2", "magenta", [ "h-19.2", "v182.7" ] ],
+    [ "dht1:VCC", "esp32:3V3.2", "red", [ "v-172.8", "h-211.2", "v28.8" ] ],
+    [ "dht1:SDA", "esp32:19", "green", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
